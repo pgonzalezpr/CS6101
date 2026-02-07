@@ -1,0 +1,10 @@
+(begin
+  (define (filter function link)
+    (if (equal? (length link) 0)
+      (list)
+      (if (equal? (function (car link)) #t)
+        (append (list (car link)) (filter function (cdr link)))
+        (filter function (cdr link)))
+      )
+    )
+  )
